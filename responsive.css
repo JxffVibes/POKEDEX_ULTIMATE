@@ -1,0 +1,179 @@
+
+@media (max-width: 1100px) {
+  .pokemon-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .main-content {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 750px) {
+  .sidebar {
+    display: none;
+  }
+
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+    padding: 20px 15px 100px;
+  }
+
+  .topbar {
+    margin-bottom: 22px;
+  }
+
+  .topbar h2 {
+    font-size: 19px;
+  }
+
+  .hero {
+    padding: 25px;
+    min-height: 220px;
+  }
+
+  .hero-decoration {
+    font-size: 120px;
+  }
+
+  .stats-overview {
+    gap: 8px;
+    margin: 18px 0 30px;
+  }
+
+  .overview-card {
+    padding: 13px;
+  }
+
+  .overview-card strong {
+    font-size: 20px;
+  }
+
+  .overview-card span {
+    font-size: 8px;
+  }
+
+  .overview-card small {
+    font-size: 9px;
+  }
+
+  .pokemon-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .pokemon-card {
+    padding: 11px;
+  }
+
+  .pokemon-image {
+    height: 115px;
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+
+  .filters select {
+    width: 100%;
+  }
+
+  .detail-hero {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .detail-image {
+    max-height: 230px;
+  }
+
+  .detail-name {
+    font-size: 30px;
+  }
+
+  .type-chart-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .compare-selectors {
+    grid-template-columns: 1fr;
+  }
+
+  .compare-result {
+    gap: 8px;
+  }
+
+  .compare-pokemon {
+    padding: 10px;
+  }
+
+  .compare-pokemon img {
+    height: 110px;
+  }
+
+  .collection-stats {
+    gap: 8px;
+  }
+
+  .collection-stats div {
+    padding: 13px;
+  }
+
+  .collection-stats strong {
+    font-size: 20px;
+  }
+
+  .collection-stats span {
+    font-size: 9px;
+  }
+
+  .mobile-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 67px;
+    background: #171820;
+    border-top: 1px solid var(--border);
+    z-index: 50;
+    justify-content: space-around;
+    align-items: center;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .mobile-nav button {
+    background: transparent;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 20px;
+  }
+
+  .mobile-nav button.active {
+    color: var(--red);
+  }
+
+  .mobile-nav small {
+    font-size: 9px;
+    font-weight: 700;
+  }
+}
+
+@media (max-width: 380px) {
+  .type-chart-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero h2 {
+    font-size: 30px;
+  }
+
+  .collection-tab {
+    padding: 10px;
+    font-size: 10px;
+  }
+}
