@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101116">
+  <meta name="description" content="Pokédex Ultimate - Explora el mundo Pokémon.">
+
+  <title>Pokédex Ultimate</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">◉</div>
+      <div>
+        <h1>POKÉDEX</h1>
+        <span>ULTIMATE</span>
+      </div>
+    </div>
+
+    <div class="menu-label">MAIN MENU</div>
+
+    <nav class="navigation">
+      <button class="nav-item active" data-section="pokedex">
+        <span>◈</span> Pokédex
+      </button>
+
+      <button class="nav-item" data-section="collection">
+        <span>▣</span> My Collection
+      </button>
+
+      <button class="nav-item" data-section="compare">
+        <span>⇄</span> Compare
+      </button>
+
+      <button class="nav-item" data-section="types">
+        <span>✦</span> Type Chart
+      </button>
+
+      <div class="menu-label secondary-label">PREFERENCES</div>
+
+      <button class="nav-item" data-section="settings">
+        <span>⚙</span> Settings
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="footer-ball">●</div>
+      <div>
+        <strong>Pokédex Ultimate</strong>
+        <small>Explore them all.</small>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <div class="breadcrumb">POKÉDEX / <span id="currentPage">EXPLORE</span></div>
+        <h2 id="pageTitle">Pokémon Database</h2>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-button" id="soundButton" title="Sounds">♫</button>
+        <div class="profile-icon">P</div>
+      </div>
+    </header>
+
+    <section class="view active" id="view-pokedex">
+
+      <div class="hero">
+        <div class="hero-content">
+          <span class="eyebrow">THE ULTIMATE DATABASE</span>
+          <h2>Discover your<br><span>next Pokémon.</span></h2>
+          <p>Explore Pokémon from every generation, discover their abilities and build your collection.</p>
+        </div>
+
+        <div class="hero-decoration">POKÉ</div>
+      </div>
+
+      <div class="stats-overview">
+        <div class="overview-card">
+          <span>AVAILABLE</span>
+          <strong id="totalPokemon">Loading...</strong>
+          <small>Pokémon registered</small>
+        </div>
+
+        <div class="overview-card">
+          <span>CAUGHT</span>
+          <strong id="caughtTotal">0</strong>
+          <small>Your collection</small>
+        </div>
+
+        <div class="overview-card">
+          <span>COMPLETION</span>
+          <strong id="completionTotal">0%</strong>
+          <small>National Pokédex</small>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">POKÉMON LIBRARY</span>
+          <h3>Explore Pokémon</h3>
+        </div>
+      </div>
+
+      <div class="filters">
+        <div class="search-box">
+          <span>⌕</span>
+          <input id="pokemonSearch" type="search" placeholder="Search Pokémon by name or number...">
+        </div>
+
+        <select id="typeFilter">
+          <option value="">All types</option>
+          <option value="normal">Normal</option>
+          <option value="fire">Fire</option>
+          <option value="water">Water</option>
+          <option value="electric">Electric</option>
+          <option value="grass">Grass</option>
+          <option value="ice">Ice</option>
+          <option value="fighting">Fighting</option>
+          <option value="poison">Poison</option>
+          <option value="ground">Ground</option>
+          <option value="flying">Flying</option>
+          <option value="psychic">Psychic</option>
+          <option value="bug">Bug</option>
+          <option value="rock">Rock</option>
+          <option value="ghost">Ghost</option>
+          <option value="dragon">Dragon</option>
+          <option value="dark">Dark</option>
+          <option value="steel">Steel</option>
+          <option value="fairy">Fairy</option>
+        </select>
+      </div>
+
+      <div id="pokemonGrid" class="pokemon-grid">
+        <div class="loading">Loading Pokémon...</div>
+      </div>
+
+      <button class="primary-button load-more" id="loadMoreButton">
+        LOAD MORE POKÉMON
+      </button>
+
+    </section>
+
+    <section class="view" id="view-details">
+      <button class="back-button" id="backButton">← Back to Pokédex</button>
+      <div id="pokemonDetails"></div>
+    </section>
+
+    <section class="view" id="view-collection">
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">YOUR PERSONAL DATABASE</span>
+          <h3>My Collection</h3>
+        </div>
+      </div>
+
+      <div class="collection-stats">
+        <div><strong id="collectionCaught">0</strong><span>Captured</span></div>
+        <div><strong id="collectionFavorite">0</strong><span>Favorites</span></div>
+        <div><strong id="collectionShiny">0</strong><span>Shiny</span></div>
+      </div>
+
+      <div class="collection-tabs">
+        <button class="collection-tab active" data-filter="captured">Captured</button>
+        <button class="collection-tab" data-filter="favorites">Favorites</button>
+        <button class="collection-tab" data-filter="shiny">Shiny</button>
+      </div>
+
+      <div id="collectionGrid" class="pokemon-grid"></div>
+    </section>
+
+    <section class="view" id="view-compare">
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">BATTLE ANALYSIS</span>
+          <h3>Pokémon Comparison</h3>
+        </div>
+      </div>
+
+      <div class="compare-selectors">
+        <div class="compare-field">
+          <label>FIRST POKÉMON</label>
+          <input id="compareOne" placeholder="Example: Pikachu">
+        </div>
+
+        <div class="compare-field">
+          <label>SECOND POKÉMON</label>
+          <input id="compareTwo" placeholder="Example: Charizard">
+        </div>
+      </div>
+
+      <button class="primary-button" id="compareButton">COMPARE POKÉMON</button>
+
+      <div id="compareResult"></div>
+    </section>
+
+    <section class="view" id="view-types">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">BATTLE KNOWLEDGE</span>
+          <h3>Type Chart</h3>
+        </div>
+      </div>
+
+      <p class="muted">Select a Pokémon type to discover its strengths and weaknesses.</p>
+      <div id="typeChart" class="type-chart-grid">
+        <div class="loading">Loading types...</div>
+      </div>
+    </section>
+
+    <section class="view" id="view-settings">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">CUSTOMIZE YOUR EXPERIENCE</span>
+          <h3>Settings</h3>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <div>
+          <strong>Sound effects</strong>
+          <p>Enable interface sounds.</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="soundToggle">
+          <span></span>
+        </label>
+      </div>
+
+      <div class="settings-card">
+        <div>
+          <strong>Shiny effects</strong>
+          <p>Highlight shiny Pokémon in your collection.</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="shinyToggle" checked>
+          <span></span>
+        </label>
+      </div>
+
+      <div class="settings-card danger-zone">
+        <div>
+          <strong>Reset personal data</strong>
+          <p>Delete your collection and saved preferences.</p>
+        </div>
+        <button class="danger-button" id="resetButton">RESET</button>
+      </div>
+
+      <div class="about-card">
+        <h3>About Pokédex Ultimate</h3>
+        <p>Made for Pokémon fans. Powered by PokéAPI.</p>
+        <p>Personal progress is stored locally on your device.</p>
+      </div>
+    </section>
+
+    <!-- PROJECT CREDITS -->
+    <footer class="project-footer">
+      <div class="footer-line"></div>
+
+      <div class="project-footer-content">
+        <div class="footer-logo">◉</div>
+
+        <h3>POKÉDEX <span>ULTIMATE</span></h3>
+
+        <p class="footer-creator">
+          Created by: <strong>JxffVibes & Nox</strong>
+        </p>
+
+        <p class="footer-copyright">
+          © 2026 · All rights reserved
+        </p>
+
+        <p class="footer-disclaimer">
+          An independent fan-made project.
+          Pokémon and all related names and characters
+          belong to their respective owners.
+        </p>
+
+        <span class="footer-version">VERSION 1.0</span>
+      </div>
+    </footer>
+
+  </main>
+
+</div>
+
+<nav class="mobile-nav">
+  <button class="active" data-section="pokedex">◈<small>Home</small></button>
+  <button data-section="collection">▣<small>Collection</small></button>
+  <button data-section="compare">⇄<small>Compare</small></button>
+  <button data-section="types">✦<small>Types</small></button>
+  <button data-section="settings">⚙<small>Settings</small></button>
+</nav>
+
+<div id="toast" class="toast"></div>
+
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>
